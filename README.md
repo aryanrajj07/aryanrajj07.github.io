@@ -10,6 +10,10 @@ Personal developer portfolio synced with [github.com/aryanrajj07](https://github
 4. **[PathFinder AI](https://github.com/aryanrajj07/AI-based-learning-systems)** — AI career guidance & personalized learning web app (`TypeScript`, `React`, `Vite`, `Tailwind CSS`, `Supabase`, `Framer Motion`)
 5. **[CGPA / SGPA to Percentage Converter](https://github.com/aryanrajj07/CGPA-into-percentage-conveter-app)** — Lightweight animated Python desktop utility (`Python`, `Tkinter`)
 
+## Experience
+
+- **Web Development Intern — Zidio Development Pvt. Ltd.** (Jun 6, 2026 – Sep 6, 2026 · Bengaluru, India) — Certificate ID: `ZID-V-AABFE80F37C0` (`assets/zidio-internship-certificate.pdf`)
+
 ## Features
 
 - Warm Obsidian & Jade editorial dark theme with persistent Light/Dark mode toggle

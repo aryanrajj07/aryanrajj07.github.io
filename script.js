@@ -637,6 +637,48 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+/* ─── Certificate Preview Modal ─── */
+const certModal = document.getElementById('certModal');
+const certModalClose = document.getElementById('certModalClose');
+let lastCertFocusEl = null;
+
+function openCertModal() {
+  if (!certModal) return;
+  lastCertFocusEl = document.activeElement;
+  certModal.classList.add('open');
+  certModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  if (certModalClose) certModalClose.focus();
+}
+
+function closeCertModal() {
+  if (!certModal) return;
+  certModal.classList.remove('open');
+  certModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  if (lastCertFocusEl && typeof lastCertFocusEl.focus === 'function') {
+    lastCertFocusEl.focus();
+  }
+}
+
+document.querySelectorAll('[data-open-cert]').forEach((btn) => {
+  btn.addEventListener('click', openCertModal);
+});
+
+if (certModalClose) {
+  certModalClose.addEventListener('click', closeCertModal);
+}
+if (certModal) {
+  certModal.addEventListener('click', (e) => {
+    if (e.target === certModal) closeCertModal();
+  });
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && certModal && certModal.classList.contains('open')) {
+    closeCertModal();
+  }
+});
+
 /* ─── Theme Toggle ─── */
 const themeToggle = document.getElementById('themeToggle');
 const savedTheme = localStorage.getItem('akr-theme');

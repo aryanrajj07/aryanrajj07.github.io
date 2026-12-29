@@ -129,6 +129,10 @@ button {
   cursor: pointer;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -1227,14 +1231,13 @@ button.skill-pill.selected {
 
 /* ─── Experience / Internships Section ─── */
 .experience-card {
-  display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 2.5rem;
-  align-items: center;
   background-color: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
@@ -1243,59 +1246,12 @@ button.skill-pill.selected {
   box-shadow: var(--shadow-md);
 }
 
-.cert-thumb-btn {
-  display: block;
-  position: relative;
-  width: 100%;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  background-color: #ffffff;
-  box-shadow: var(--shadow-sm);
-  aspect-ratio: 1131 / 1600;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-.cert-thumb-btn img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 450ms var(--ease-out);
-}
-
-.cert-thumb-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-}
-
-.cert-thumb-btn:hover img {
-  transform: scale(1.03);
-}
-
-.cert-thumb-caption {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 0.7rem 0.75rem;
-  background: linear-gradient(to top, rgba(11, 14, 13, 0.9), rgba(11, 14, 13, 0));
-  color: #f3f1ea;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-align: center;
-  opacity: 0;
-  transition: opacity var(--transition-fast);
-}
-
-.cert-thumb-btn:hover .cert-thumb-caption,
-.cert-thumb-btn:focus-visible .cert-thumb-caption {
-  opacity: 1;
-}
-
-.experience-body {
+.experience-header-row {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex-wrap: wrap;
 }
 
 .experience-meta-top {
@@ -1303,6 +1259,7 @@ button.skill-pill.selected {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.55rem 1.15rem;
+  margin-bottom: 0.45rem;
 }
 
 .experience-period {
@@ -1321,7 +1278,7 @@ button.skill-pill.selected {
 
 .experience-role {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+  font-size: clamp(1.5rem, 2.7vw, 1.95rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -1332,6 +1289,7 @@ button.skill-pill.selected {
   color: var(--ink-secondary);
   font-size: 1rem;
   font-weight: 500;
+  margin-top: 0.2rem;
 }
 
 .experience-company a {
@@ -1349,7 +1307,7 @@ button.skill-pill.selected {
   color: var(--ink-secondary);
   font-size: 0.96rem;
   line-height: 1.72;
-  max-width: 660px;
+  max-width: 780px;
 }
 
 .experience-badges {
@@ -1373,16 +1331,149 @@ button.skill-pill.selected {
   font-weight: 500;
 }
 
-.experience-actions {
+.credentials-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.5rem 0 1.25rem;
+  flex-wrap: wrap;
+}
+
+.credentials-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.credentials-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.credential-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.credential-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.cert-matte-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 1rem;
+  background-color: #f3f2ee;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+[data-theme="light"] .cert-matte-btn {
+  background-color: #eceae3;
+}
+
+.cert-matte-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(15, 22, 18, 0.16);
+  transition: transform 420ms var(--ease-out);
+}
+
+.credential-card:hover .cert-matte-btn img {
+  transform: scale(1.03);
+}
+
+.cert-thumb-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.65rem 0.75rem;
+  background: linear-gradient(to top, rgba(11, 14, 13, 0.88), rgba(11, 14, 13, 0));
+  color: #f3f1ea;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.cert-matte-btn:hover .cert-thumb-caption,
+.cert-matte-btn:focus-visible .cert-thumb-caption {
+  opacity: 1;
+}
+
+.credential-body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+}
+
+.credential-type {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.credential-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.credential-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.credential-meta strong {
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.credential-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.5rem;
+  margin-top: auto;
   padding-top: 0.85rem;
   border-top: 1px solid var(--border);
 }
 
 .cert-modal-dialog {
-  max-width: 680px;
+  max-width: 780px;
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
@@ -1394,18 +1485,21 @@ button.skill-pill.selected {
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border);
-  background-color: #ffffff;
+  background-color: #f3f2ee;
+  padding: 0.75rem;
   max-height: 70vh;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .cert-modal-frame img {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 70vh;
+  max-height: calc(70vh - 1.5rem);
   object-fit: contain;
+  border-radius: 4px;
 }
 
 .cert-modal-footer {
@@ -1421,6 +1515,7 @@ button.skill-pill.selected {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--ink-muted);
+  margin-top: 0.2rem;
 }
 
 .cert-modal-id strong {
@@ -1875,6 +1970,10 @@ button.skill-pill.selected {
     border-bottom: 1px solid var(--border);
   }
 
+  .credentials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1931,13 +2030,11 @@ button.skill-pill.selected {
   }
 
   .experience-card {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
     padding: 1.5rem;
   }
 
-  .cert-thumb-btn {
-    max-width: 240px;
+  .credentials-grid {
+    grid-template-columns: 1fr;
   }
 
   .skills-grid {

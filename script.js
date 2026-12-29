@@ -637,14 +637,62 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* ─── Certificate Preview Modal ─── */
+/* ─── Certificate Preview Modal (Internship, Experience & Training) ─── */
+const CERTIFICATES = {
+  internship: {
+    title: 'Zidio Development — Certificate of Internship',
+    meta: 'Certificate ID: ZID-V-AABFE80F37C0 · Issued Sep 23, 2026',
+    image: 'assets/zidio-certificate-preview.jpg',
+    alt: 'Zidio Development Certificate of Internship awarded to Aryan Kumar Raj for Web Development',
+    pdf: 'assets/zidio-internship-certificate.pdf',
+    verifyUrl: '',
+  },
+  experience: {
+    title: 'Zidio Development — Certificate of Experience',
+    meta: 'Ref: ZID-EXP-66A9D6B · Authorized Signatory: Mr. Shakti Prasad · Issued Sep 23, 2026',
+    image: 'assets/zidio-experience-preview.jpg',
+    alt: 'Zidio Development Certificate of Experience awarded to Aryan Kumar Raj as Web Development Intern',
+    pdf: 'assets/zidio-experience-certificate.pdf',
+    verifyUrl: 'https://zidio.in/verify',
+  },
+  training: {
+    title: 'Zidio Development — Certificate of Training',
+    meta: 'Certificate ID: ZID-V-AB2E866A0DEB · Issued Sep 23, 2026',
+    image: 'assets/zidio-training-preview.jpg',
+    alt: 'Zidio Development Certificate of Training awarded to Aryan Kumar Raj for Web Development',
+    pdf: 'assets/zidio-training-certificate.pdf',
+    verifyUrl: '',
+  },
+};
+
 const certModal = document.getElementById('certModal');
+const certModalImg = document.getElementById('certModalImg');
+const certModalTitle = document.getElementById('certModalTitle');
+const certModalMeta = document.getElementById('certModalMeta');
+const certModalPdf = document.getElementById('certModalPdf');
+const certModalVerify = document.getElementById('certModalVerify');
 const certModalClose = document.getElementById('certModalClose');
 let lastCertFocusEl = null;
 
-function openCertModal() {
-  if (!certModal) return;
+function openCertModal(certKey) {
+  const cert = CERTIFICATES[certKey] || CERTIFICATES.internship;
+  if (!certModal || !cert) return;
   lastCertFocusEl = document.activeElement;
+  if (certModalImg) {
+    certModalImg.src = cert.image;
+    certModalImg.alt = cert.alt;
+  }
+  if (certModalTitle) certModalTitle.textContent = cert.title;
+  if (certModalMeta) certModalMeta.textContent = cert.meta;
+  if (certModalPdf) certModalPdf.href = cert.pdf;
+  if (certModalVerify) {
+    if (cert.verifyUrl) {
+      certModalVerify.href = cert.verifyUrl;
+      certModalVerify.hidden = false;
+    } else {
+      certModalVerify.hidden = true;
+    }
+  }
   certModal.classList.add('open');
   certModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -662,7 +710,7 @@ function closeCertModal() {
 }
 
 document.querySelectorAll('[data-open-cert]').forEach((btn) => {
-  btn.addEventListener('click', openCertModal);
+  btn.addEventListener('click', () => openCertModal(btn.dataset.openCert));
 });
 
 if (certModalClose) {
